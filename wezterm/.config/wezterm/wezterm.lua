@@ -61,6 +61,7 @@ config.keys = {
   --   顺带恢复 shell 里 ctrl+u（删至行首）/ ctrl+f（前移一字符）的原生语义。
   { key = 'U', mods = 'CTRL', action = wezterm.action.DisableDefaultAssignment },
   { key = 'F', mods = 'CTRL', action = wezterm.action.DisableDefaultAssignment },
+  { key = 'Enter', mods = 'OPT', action = wezterm.action.DisableDefaultAssignment },
 }
 
 return config
