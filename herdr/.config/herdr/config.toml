@@ -64,3 +64,9 @@ copy_mode = "prefix+["
 
 [ui.toast]
 delivery = "system"
+
+[[keys.command]]
+key = "prefix+shift+r"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"
+description = "reviewr: toggle diff panel"
