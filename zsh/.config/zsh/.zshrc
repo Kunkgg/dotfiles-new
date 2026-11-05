@@ -102,3 +102,8 @@ export PATH
 # >>> orbstack initialize >>>
 source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 # <<< orbstack initialize <<<
+#
+# Herdr Zsh completion
+if type 'herdr' > /dev/null 2>&1; then
+  eval "$(herdr completion zsh)"
+fi
