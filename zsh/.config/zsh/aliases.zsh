@@ -79,6 +79,31 @@ wt() {
 }
 
 # =========================================================
+# 电源管理
+# =========================================================
+
+# 切换禁止睡眠状态，沿用 pmset -b（电池供电）参数。
+dis_sleep_toggle() {
+  local current next
+  current=$(command pmset -g | command awk '$1 == "SleepDisabled" { print $2 }')
+  case "$current" in
+    0) next=1 ;;
+    1) next=0 ;;
+    *)
+      print -u2 -- 'dis_sleep_toggle: 无法读取 SleepDisabled 状态'
+      return 1
+      ;;
+  esac
+
+  sudo pmset -b disablesleep "$next" || return $?
+  if (( next )); then
+    print -r -- '已禁止睡眠（disablesleep=1）'
+  else
+    print -r -- '已恢复睡眠（disablesleep=0）'
+  fi
+}
+
+# =========================================================
 # Video
 # =========================================================
 
