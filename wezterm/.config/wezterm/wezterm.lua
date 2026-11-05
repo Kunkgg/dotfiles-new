@@ -3,7 +3,7 @@ local config = wezterm.config_builder()
 
 -- 1. 基础 UI 与字体设置
 config.font = wezterm.font("JetBrainsMono Nerd Font Mono", { weight = "Regular" })
-config.font_size = 14.0
+config.font_size = 16.0
 -- 单真源调色板：herdr 的 theme.name = "terminal" 经 OSC 4/10/11 镜像这里的 ANSI 色（#4）。
 config.color_scheme = "Catppuccin Mocha"
 
