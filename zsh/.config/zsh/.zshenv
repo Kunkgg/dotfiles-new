@@ -45,7 +45,3 @@ if [[ -z ${MANPAGER:-} ]]; then
     export MANPAGER='batcat -l man -p'
   fi
 fi
-
-if [[ -f "$ZDOTDIR/starship.toml" && -r "$ZDOTDIR/starship.toml" ]]; then
-  export STARSHIP_CONFIG="${STARSHIP_CONFIG:-$ZDOTDIR/starship.toml}"
-fi

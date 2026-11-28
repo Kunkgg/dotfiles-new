@@ -101,6 +101,17 @@ zplugin-update
 | `↑` / `↓` | History search by prefix |
 | `Ctrl+\` | Toggle autosuggestions |
 
-## Starship Config
+## Starship Configuration
 
-Included in the repo at [`starship.toml`](./starship.toml) and loaded automatically via `STARSHIP_CONFIG` in `.zshenv`. Requires a [Nerd Font](https://www.nerdfonts.com) in your terminal.
+Zsh initializes Starship when the command is available. Deploy the separate
+`starship` package from the Dotfiles repository root to use the shared
+`~/.config/starship.toml` configuration:
+
+```sh
+stow --no-folding -v -t "$HOME" starship
+```
+
+If an existing terminal still has `STARSHIP_CONFIG` pointing to
+`~/.config/zsh/starship.toml` from an older configuration, run
+`unset STARSHIP_CONFIG` and start a new Zsh session. Custom
+`STARSHIP_CONFIG` values still take precedence.
