@@ -1,8 +1,4 @@
-# ~/.config/zsh/prompt.zsh
-
-# Prevent Python virtualenv from polluting the prompt
+# Prevent Python virtualenv from changing the prompt.
 export VIRTUAL_ENV_DISABLE_PROMPT=1
-
 FUNCNEST=100
-
-eval "$(starship init zsh)"
+_dotzsh_init starship 'the custom prompt' init zsh || :

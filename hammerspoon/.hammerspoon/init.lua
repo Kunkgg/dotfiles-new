@@ -1,5 +1,4 @@
--- 绑定 Command + Return 切换 WezTerm
-hs.hotkey.bind({"cmd"}, "return", function()
+local function toggleWezTerm()
     local appName = "WezTerm"
     local app = hs.application.get(appName)
 
@@ -15,5 +14,14 @@ hs.hotkey.bind({"cmd"}, "return", function()
         -- 如果 WezTerm 没有运行，则启动它
         hs.application.launchOrFocus(appName)
     end
-end)
+end
 
+hs.hotkey.bind({"cmd"}, "return", toggleWezTerm)
+hs.hotkey.bind({"ctrl", "cmd"}, "return", toggleWezTerm)
+
+hs.hotkey.bind({"ctrl", "cmd", "shift"}, "return", function()
+    local browserBundleID = hs.urlevent.getDefaultHandler("https")
+    if browserBundleID then
+        hs.application.launchOrFocusByBundleID(browserBundleID)
+    end
+end)

@@ -1,26 +1,31 @@
-# Better ls
-alias ls='eza --icons=always'
+# Preserve the native commands when optional replacements are unavailable.
+if command -v eza >/dev/null; then
+  alias ls='eza --icons=always'
+  alias ll='eza -lh --icons=always --git'
+  alias la='eza -lah --icons=always --git'
+  alias tree='eza --tree --icons=always'
+  if (( $+functions[compdef] )); then
+    compdef eza=ls
+  fi
+else
+  alias ll='ls -lh'
+  alias la='ls -lah'
+  _dotzsh_warn 'Install eza for icons and Git status in directory listings.'
+fi
 
-# Detailed listing
-alias ll='eza -lh --icons=always --git'
+if command -v bat >/dev/null; then
+  alias cat='bat'
+elif command -v batcat >/dev/null; then
+  alias cat='batcat'
+else
+  _dotzsh_warn 'Install bat for highlighted file viewing and fzf previews.'
+fi
 
-# Detailed listing including hidden files
-alias la='eza -lah --icons=always --git'
-
-# Tree view
-alias tree='eza --tree --icons=always'
-
-# Reuse ls completions for eza (avoids defining a separate completion function)
-compdef eza=ls
-
-# Better cat
-alias cat='bat'
-
-# =========================================================
-# Core utilities
-# =========================================================
-
-alias grep='rg --color=auto'
+if command -v rg >/dev/null; then
+  alias grep='rg --color=auto'
+else
+  _dotzsh_warn 'Install ripgrep for the enhanced grep alias.'
+fi
 alias diff='diff --color=auto'
 alias df='df -h'
 
@@ -30,21 +35,37 @@ alias df='df -h'
 
 alias -- -='cd -'  # -- prevents - being parsed as a flag; cd - jumps to previous directory
 
-lf() { # zsh follow lf navigation
-    tmp=$(mktemp)
+lf() {
+  local tmp dir result
+  if ! command -v lf >/dev/null; then
+    print -u2 -- 'lf: Install lf to use this function.'
+    return 127
+  fi
+  tmp=$(mktemp) || return
+  {
     command lf -last-dir-path="$tmp" "$@"
-    if [ -f "$tmp" ]; then
-        dir=$(cat "$tmp")
-        rm -f "$tmp"
-        [ -d "$dir" ] && [ "$dir" != "$(pwd)" ] && cd "$dir"
+    result=$?
+    if [[ -s "$tmp" ]]; then
+      dir=$(command cat -- "$tmp")
+      if [[ -d "$dir" && "$dir" != "$PWD" ]]; then
+        builtin cd -- "$dir"
+      fi
     fi
+  } always {
+    command rm -f -- "$tmp"
+  }
+  return "$result"
 }
 
 # =========================================================
 # Editor
 # =========================================================
 
-alias vim='nvim'
+if command -v nvim >/dev/null; then
+  alias vim='nvim'
+else
+  _dotzsh_warn 'Install neovim for the enhanced vim alias.'
+fi
 
 # =========================================================
 # Git

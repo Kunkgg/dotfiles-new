@@ -6,3 +6,4 @@ skills-lock.json
 zsh/.config/zsh/.zcompdump
 /herdr/.config/herdr/*
 !/herdr/.config/herdr/config.toml
+/karabiner/.config/karabiner/automatic_backups/
