@@ -1,0 +1,38 @@
+config-version = 2
+start-at-login = false
+default-root-container-layout = 'tiles'
+persistent-workspaces = ['1', '2', '3', '4']
+
+# Karabiner sends Control + Command when Caps Lock is combined with another key.
+[mode.main.binding]
+ctrl-cmd-left  = 'focus --boundaries all-monitors-outer-frame left'
+ctrl-cmd-down  = 'focus --boundaries all-monitors-outer-frame down'
+ctrl-cmd-up    = 'focus --boundaries all-monitors-outer-frame up'
+ctrl-cmd-right = 'focus --boundaries all-monitors-outer-frame right'
+
+ctrl-cmd-shift-left  = 'swap left'
+ctrl-cmd-shift-down  = 'swap down'
+ctrl-cmd-shift-up    = 'swap up'
+ctrl-cmd-shift-right = 'swap right'
+
+ctrl-cmd-1 = 'workspace 1'
+ctrl-cmd-2 = 'workspace 2'
+ctrl-cmd-3 = 'workspace 3'
+ctrl-cmd-4 = 'workspace 4'
+ctrl-cmd-tab = 'workspace --wrap-around next'
+ctrl-cmd-shift-tab = 'workspace --wrap-around prev'
+ctrl-alt-cmd-tab = 'workspace-back-and-forth'
+
+ctrl-cmd-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
+ctrl-cmd-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
+ctrl-cmd-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
+ctrl-cmd-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+
+ctrl-alt-cmd-shift-1 = 'move-node-to-workspace 1'
+ctrl-alt-cmd-shift-2 = 'move-node-to-workspace 2'
+ctrl-alt-cmd-shift-3 = 'move-node-to-workspace 3'
+ctrl-alt-cmd-shift-4 = 'move-node-to-workspace 4'
+
+ctrl-cmd-t = 'layout floating tiling'
+ctrl-cmd-j = 'layout horizontal vertical'
+ctrl-cmd-shift-f = 'fullscreen'
